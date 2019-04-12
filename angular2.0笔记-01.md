@@ -2,7 +2,7 @@
 
   ### 1.angular-cli 常用命令记录 
   
-  >详细教程 [angular cli官网](https://angular.io/cli) 有，这里不详细说明,感兴趣的可以自行到官网看，一下仅记录本人到学习过程常用到的命令
+  >详细教程 [angular cli官网](https://angular.io/cli) 有，这里不详细说明,感兴趣的可以自行到官网看，以下仅记录本人到学习过程常用到的命令
 
   1.创建项目 ng new
   ```shell
@@ -146,7 +146,80 @@
   ng的组件，就是但存的组件，跟vue的组件是类似的东西。只不过ng的组件需要@Component装饰器定义一些组件配置，包括 selector, template/templateUrl, providers, styles/styleUrls等。然后组件保安有模版、指令、数据绑定、管道(filter)、事件/属性绑定、
 
   4.服务与依赖注入
-  这个其实与angularjs差别不大，服务还是可以用于组件之间的数据通讯，注入让服务更灵活，需要时注入。
+  这个在理解意义上，其实与angularjs差别不大，服务还是可以用于组件之间的数据通讯，注入让服务更灵活，需要时注入。不过注入方式有点不一样，因为是ts写代码，注入时需要`import`到当前，然后才可以使用。以前ng1.x的时候只要在`controller`的第二个函数参数里声明就可以在下面直接使用了。
+
+  exp:下面就是一个注入了 Input、Output、EventEmitter的例子代码 
+
+  ```javascript
+  import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+
+  @Component({
+    selector: 'app-my-input',
+    templateUrl: './my-input.component.html',
+    styleUrls: ['./my-input.component.scss']
+  })
+  export class MyInputComponent implements OnInit {
+
+    @Output() changeValue = new EventEmitter();
+
+    constructor() { }
+
+    private _uname: any;
+
+    ngOnInit() {
+    }
+
+    @Input() 
+    get uname() {
+      return this._uname;
+    }
+    set uname(val) {
+      this._uname = val;
+      this.changeValue.emit(this._uname);
+    }
+    onChange() {
+      this.changeValue.emit(this._uname);
+    }
+  }
+
+
+  ```
 
   5.路由
   定义导航的规则，并且把导航与组件或module关联起来。
+  路由值得注意的地方，我认为是在惰性加载路由配置是个比较需要注意的地方。
+   ```javascript
+  {
+    path: 'news',
+    component: './news/news.component'
+  }
+  ```
+  `component`还必须是`component`,不能是`module`
+  ```javascript
+  {
+    path: 'news',
+    loadChildren: './news/news.module#NewsModule'
+  }
+  ```
+  上面这个例子，loadChildren属性的值是分为两部分的，以`#`作为分割线，左边是`module`的文件路径,右边是`module`的名称,而且，还真的就是`module`,不是 `component`
+  <font style="font-size:12px;color:#999;">~~我经常因为这个名称搞乱了对这个路由的理解，我觉得别人肯定不会这样，难以理解~~</font>
+
+  对比理解一下，vue2.5+的路由，如果需要惰性加载则是
+  ```javascript
+  {
+    path: '/about',
+    name: 'about',
+    component: '../about/about.vue'
+  }
+  ```
+  把上面的component更改为
+  ```javascript
+  {
+    path: '/about',
+    name: 'about',
+    component: () => import(/* webpackChunkName "aboutPage"*/ '../about/about.vue')
+  }
+  ```
+  即可。
+
+  >未完待续
