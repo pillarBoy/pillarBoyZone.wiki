@@ -1,0 +1,28 @@
+<form #myForm="ngForm">
+  <div>
+    <input type="text" 
+    autocomplete="false"
+    required 
+    #uName="ngModel" 
+    pattern="[a-zA-Z0-9]{6,12}"
+    [(ngModel)]="login.uName" />
+    <div *ngIf="uName.invalid && (uName.dirty || uName.touched)">
+      <p *ngIf="uName.errors?.required">用户名不能为空</p>
+      <p *ngIf="uName.errors?.pattern">用户名只能是6~12位大小写字母+数字</p>
+    </div>
+  </div>
+  <br>
+  <div>
+    <input 
+      type="password" 
+      name="ooo" 
+      required
+      #uPwd="ngModel"
+      [(ngModel)]="login.password"/>
+    <div *ngIf="uPwd.invalid && (uPwd.dirty || uPwd.touched)">
+      <p *ngIf="uPwd.errors?.required">密码不能为空</p>
+    </div>
+  </div>
+  <br>
+  <button type="submit" [disabled]="myForm.invalid">login</button>
+</form>
