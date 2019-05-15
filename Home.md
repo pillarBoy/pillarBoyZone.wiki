@@ -5,3 +5,5 @@
 [angular2.0笔记-02](./angular2.0笔记-02.md)  
 [angular2.0笔记-03](./angular2.0笔记-03.md)   
 [angular2.0笔记-04](./angular2.0笔记-04.md)
+
+### 浏览器回流、重排、重绘复习笔记
