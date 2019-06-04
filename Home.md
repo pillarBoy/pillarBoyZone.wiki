@@ -8,3 +8,6 @@
 
 ### 浏览器回流、重排、重绘复习笔记
 [浏览器渲染机制](./浏览器渲染机制.md)
+
+### webpack学习记录
+[记一次i18nWebackPlugin开发记录](记一次i18nWebackPlugin开发记录.md)

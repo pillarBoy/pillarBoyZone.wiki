@@ -1,0 +1,1783 @@
+@import '../assets/font/iconfont.css';
+@import "../assets/styles/color.scss";
+
+
+$bigScreen: 1199px;
+$mdScreen: 979px;
+$smScreen: 750px;
+
+* {
+  box-sizing: border-box;
+}
+.noLoginNotice {
+  display: none;
+}
+html {
+  font: 14px Roboto, PingFang SC, Monospaced Number, Chinese Quote, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto,
+    Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Helvetica, Arial, sans-serif;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+body,
+ul,
+ol,
+p {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  li {
+    list-style: none;
+  }
+}
+a {
+  text-decoration: none;
+}
+.flex {
+  display: flex;
+}
+.flex-row {
+  @extend .flex;
+  flex-direction: row;
+}
+.flex-col {
+  @extend .flex;
+  flex-direction: column;
+}
+.flex-ai-center {
+  @extend .flex;
+  // justify-content: center;
+  align-items: center;
+
+}
+.text-uppercase {
+  text-transform: uppercase;
+}
+.hide {
+  display: none;
+}
+
+// nav
+.pc-nav {
+  position: fixed;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  z-index: 9;
+  width: 100%;
+  height: 50px;
+  border-bottom: 2px solid transparent;
+  &-left,
+  &-right {
+    display: flex;
+    align-items: center;
+    & > li {
+      padding: 0;
+
+      & > a {
+        text-decoration: none;
+        color: #9da4cd;
+        font-size: 15px;
+      }
+    }
+  }
+  &-left {
+    li {
+      margin-right: 45px;
+      & > a {
+        color: $T3;
+      }
+      &:first-child {
+        margin: 0 28px 0 15px;
+        height: 100%;
+        padding-left: 0px;
+        padding-right: 20px;
+        text-align: left;
+        a {
+          display: flex;
+          align-items: center;
+          height: 50px;
+        }
+      }
+    }
+    img {
+      height: 22px;
+    }
+  }
+  &-right {
+    li {
+      position: relative;
+      padding: 0 25px;
+      a {
+        font-size: 14px;
+      }
+    }
+    .login,
+    .register {
+      display: block;
+      a {
+        color: #4b5fe1;
+        &:hover {
+          color: #6879ed;
+        }
+      }
+    }
+    .register {
+      padding: 0 12px;
+      a {
+        padding: 3px 12px;
+        border: 1px solid #4b5fe1;
+        border-radius: 13px;
+      }
+    }
+    .downLoad .erweiOuter {
+      position: absolute;
+      display: none;
+      top: 18px;
+      left: -10px;
+      padding-top: 10px;
+      .erweiInner {
+        border-radius: 3px;
+        padding: 5px;
+        background-color: #fff;
+        text-align: center;
+        color: #3f456e;
+        img {
+          display: inline-block;
+          width: 100px;
+        }
+      }
+    }
+    .downLoad:hover .erweiOuter {
+      display: block;
+
+      a {
+        color: $T8;
+      }
+    }
+    .accountSelect {
+      display: none;
+      color: #9da4cd;
+      font-size: 14px;
+    }
+    .accountListOuter {
+      display: none;
+      position: absolute;
+      top: -20px;
+      left: -40px;
+      padding-top: 50px;
+      .accountList {
+        background: #fff;
+        width: 200px;
+        text-align: left;
+        color: #575f97;
+        border: 1px solid #ebeef7;
+        border-radius: 3px;
+        .accountUserInfo {
+          height: 65px;
+          padding: 10px 20px;
+          line-height: 24px;
+          background: url("../assets/imgs/header_user_option.png");
+          background-size: cover;
+          background-repeat: round;
+          li {
+            padding: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+        }
+        .accountUserOperate {
+          li {
+            line-height: 40px;
+            height: 40px;
+            padding-left: 20px;
+            border-bottom: 1px solid #ebeef7;
+            a {
+              margin: 0;
+              text-decoration: none;
+              color: #575f97;
+            }
+          }
+          li:hover {
+            cursor: pointer;
+            color: #4b5fe1;
+            background-color: #ebeef7;
+            a {
+              color: #4b5fe1;
+            }
+          }
+        }
+      }
+    }
+    .accountSelect:hover {
+      .accountListOuter {
+        display: block;
+      }
+    }
+    .langSelect {
+      color: #9da4cd;
+      font-size: 14px;
+      & > div:first-child:hover {
+        cursor: pointer;
+        color: #fff;
+      }
+    }
+    .langListOuter {
+      display: none;
+      position: absolute;
+      top: 18px;
+      left: 0;
+      padding-top: 10px;
+
+      .langList {
+        background-color: #fff;
+        color: #676fa4;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      li {
+        padding: 0 20px;
+        height: 40px;
+        line-height: 40px;
+        white-space: nowrap;
+        border-bottom: 1px solid #ebeef7;
+
+        &:first-child {
+          border-top: 1px solid #ebeef7;
+        }
+        &:last-child {
+          border: none;
+        }
+
+        &:hover {
+          a {
+            color: #4b5fe1;
+            cursor: pointer;
+          }
+          background-color: #ebeef7;
+        }
+
+        & > a {
+          text-decoration: none;
+          color: #9da4cd;
+          font-size: 15px;
+        }
+      }
+    }
+    .langSelect:hover {
+      .langListOuter {
+        display: block;
+      }
+    }
+  }
+  .has-vertical-line {
+    .vertical-line {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      content: "";
+      transform: translateY(-50%);
+      width: 2px;
+      height: 16px;
+      background-color: #000000;
+      border-radius: 100px;
+    }
+  }
+  a:hover {
+    color: $T8;
+  }
+}
+
+.mobile-nav {
+  display: none;
+  &-top {
+    position: fixed;
+    width: 100%;
+    height: 50px;
+    padding: 0 20px;
+    background-color: #12141e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 9;
+    img {
+      height: 24px;
+    }
+  }
+  &-active-btn {
+    width: 24px;
+    height: 24px;
+    & > i {
+      color: #fff;
+      font-size: 24px;
+    }
+
+    &:hover {
+      .mobile-nav-contain {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+      }
+    }
+  }
+  &-contain {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    z-index: 999;
+    height: calc(100vh - 100px);
+    width: 180px;
+    background-color: #12141e;
+    box-shadow: 0 0 20px #333;
+    opacity: 0;
+    transform: translate3d(100%, 0, 0);
+    transition: all 0.25s ease-out;
+  }
+
+  &-list {
+    width: 100%;
+    height: 100%;
+    font-size: 16px;
+
+    li {
+      justify-content: space-around;
+      padding-left: 20px;
+      min-height: 50px;
+      line-height: 50px;
+      color: #9da4cd;
+      & > a {
+        width: 100%;
+        display: block;
+        color: #9da4cd;
+        text-decoration: none;
+      }
+    }
+    .accountSelect {
+      display: none;
+    }
+    .accountSelect,
+    .languageSelect {
+      padding-left: 0;
+      .selectName {
+        padding-left: 20px;
+        i {
+          float: right;
+          margin-right: 20px;
+          font-size: 20px;
+        }
+      }
+      .selectOption {
+        display: none;
+        text-indent: 20px;
+        background-color: #000;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: $mdScreen) {
+  .mobile-nav {
+    display: block;
+  }
+  .pc-nav {
+    display: none;
+  }
+}
+
+// main title
+.main-title {
+  margin: 60px 0 53px;
+  text-align: center;
+
+  & > h1 {
+    margin: 0 0 30px;
+    color: #fff;
+    font-size: 32px;
+    height: 45px;
+    line-height: 45px;
+  }
+  a {
+    color: #fff;
+  }
+  & > p {
+    font-size: 18px;
+    height: 25px;
+    line-height: 25px;
+    color: #b6bde6;
+  }
+  & a:hover {
+    color: #4b5fe1;
+  }
+}
+@media screen and (max-width: $smScreen) {
+  .main-title {
+    display: none;
+    margin: 20px 0;
+    & > h1 {
+      margin: 0 0 15px;
+      font-size: 24px;
+    }
+  }
+}
+
+// 轮播 公共 样式
+.bk-banner {
+  &-contain {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  &-limit-rect {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  &-visible-win {
+    width: 100%;
+    height: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    & > li {
+      box-sizing: border-box;
+      width: 289px;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 2px solid transparent;
+
+      &:hover {
+        border: 2px solid #4b5fe1;
+        transition: all 0.05s;
+      }
+
+      & > a {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      img {
+        box-sizing: border-box;
+        height: 100%;
+        width: 100%;
+      }
+    }
+    transform: translate3d(0, 0, 0);
+    transition: all 0.25s ease-out;
+  }
+
+  // 分页码
+  &-pagination {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+
+    & > span {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0;
+      width: 20px;
+      height: 20px;
+
+      & > i {
+        display: inline-block;
+        width: 3px;
+        height: 18px;
+        border-radius: 3px;
+        background-color: #636363;
+      }
+
+      &:hover {
+        cursor: pointer;
+        i {
+          background-color: #d8d8d8;
+        }
+      }
+      &.active-page {
+        i {
+          background-color: #d8d8d8;
+        }
+      }
+    }
+  }
+}
+
+// 其中一个bk-banner 样式
+.bk-banner-one {
+  margin: 50px auto 0;
+  padding: 0 20px;
+  max-width: 1240px;
+  height: 136px;
+}
+@media screen and (max-width: 1179px) {
+  .bk-banner-pagination {
+    display: none;
+  }
+}
+@media screen and (max-width: $smScreen) {
+  .bk-banner-one {
+    margin: 0;
+    width: 100%;
+    // height: 160px;
+    height: calc(100vw * 0.48);
+    padding: 0;
+  }
+  .bk-banner {
+    &-visible-win {
+      & > li {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        border: none;
+      }
+    }
+  }
+}
+
+// loop banner
+.bk-loop-swiper {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  text-align: center;
+  overflow-y: hidden;
+  overflow-x: visible;
+
+  &-list {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+
+    & > li {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+
+      & > a {
+        display: inline-flex;
+        min-width: 30px;
+        height: 100%;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+    }
+  }
+}
+
+.top-part {
+  padding: 70px 0 0;
+  // height: 643px;
+  background-color: #020935;
+}
+@media screen and (max-width: $smScreen) {
+  .top-part {
+    padding-top: 50px;
+  }
+}
+
+// note banner
+.notice-container {
+  margin-top: 60px;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 36px;
+  color: #b6bde6;
+  background-color: rgba(63, 69, 110, 0.2);
+
+  .notice-text {
+    display: inline-flex;
+    // flex-grow: 1;
+  }
+  a {
+    color: #b6bde6;
+    line-height: 36px;
+  }
+}
+@media screen and (max-width: $smScreen) {
+  .notice-container {
+    margin-top: 0;
+    white-space: nowrap;
+    .bk-loop-swiper-list>li>a {
+      display: block;
+      padding: 0 10px;
+      width: 100vw;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+  }
+}
+
+// market list
+.market {
+  &-win {
+    display: flex;
+    width: 100%;
+    height: 128px;
+    background-color: rgba(18, 20, 30, 0.7);
+    overflow: hidden;
+  }
+
+  &-list {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    & > li {
+      flex-grow: 1;
+      min-width: 240px;
+      padding: 19px 0;
+      height: 100%;
+      font-size: 14px;
+
+      & > a {
+        display: block;
+        box-sizing: border-box;
+        padding: 0 24px;
+        width: 100%;
+        height: 100%;
+        color: #ccd2f7;
+        border-left: 1px solid rgba(63, 69, 110, 0.6);
+      }
+
+      &:first-child {
+        & > a {
+          border: none;
+        }
+      }
+    }
+  }
+  &-price {
+    margin: 14px 0 6px;
+    height: 28px;
+    line-height: 28px;
+    color: $T2;
+    font-size: 20px;
+  }
+  &-symbol,
+  &-otcprice {
+    height: 20px;
+    line-height: 20px;
+  }
+  &-symbol {
+    color: $T3;
+  }
+  &-otcprice {
+    color: $T4;
+  }
+  &-green {
+    color: $T11;
+  }
+  &-red {
+    color: $T12;
+  }
+  &-between {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+@media screen and (max-width: $smScreen) {
+  .market {
+    &-win {
+      font-size: 12px;
+      height: 118px;
+    }
+    &-list {
+      width: 100%;
+
+      & > li {
+        min-width: auto;
+        width: 33.3%;
+        & > a {
+          padding: 0 13px;
+        }
+      }
+    }
+
+    &-price {
+      margin: 6px 0;
+      height: 20px;
+      line-height: 20px;
+      font-size: 16px;
+    }
+    &-symbol,
+    &-otcprice {
+      height: auto;
+      line-height: 14px;
+      // height: 14px;
+      line-height: 14px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    &-updown {
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    &-between {
+      span {
+        // padding: 3px 0;
+        width: 100%;
+        &:last-child {
+          padding-top: 7px;
+        }
+      }
+    }
+  }
+}
+
+// bkan swiper
+.bkan-swiper {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+
+  &-container {
+    height: 100%;
+    transition: all 0.5s ease-in-out;
+  }
+
+  &-item {
+    width: 100vw;
+    min-width: 100vw;
+    height: 100%;
+    border-right: 1px solid red;
+    background: green;
+    text-align: center;
+    font-size: 60px;
+  }
+  &-pagination {
+    position: absolute;
+    left: 20px;
+    bottom: 30px;
+
+    & > u {
+      margin: 0 5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: blue;
+      transition: all 0.15s ease-out;
+
+      &:hover,
+      &.bkan-swiper-page-active {
+        background-color: red;
+        cursor: pointer;
+      }
+    }
+  }
+}
+
+.bitkan-Introduction-contain {
+  padding: 90px 160px;
+  h2,
+  h5 {
+    margin: 0;
+    text-align: center;
+  }
+  h2 {
+    height: 40px;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 40px;
+    color: #2d3a6c;
+
+  }
+  h5 {
+    margin: 20px 0 0;
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(103, 111, 164, 1);
+    line-height: 22px;
+  }
+}
+@media screen and (max-width: $bigScreen) {
+  .bitkan-Introduction-contain {
+    padding: 45px 0;
+  }
+}
+@media screen and (max-width: $smScreen) {
+
+  [lang]:lang(zh) {
+    .bitkan-Introduction-contain {
+      h2 {
+        line-height: 1.5;
+      }
+    }
+  }
+    
+  [lang]:lang(en) {
+    .bitkan-Introduction-contain {
+      h2 {
+        line-height: 1.6;
+      }
+    }
+  }
+  
+  .bitkan-Introduction-contain {
+    padding: 30px 0;
+
+    h2 {
+      position: relative;
+      padding: 0 10px;
+      height: 28px;
+      font-size: 19px;
+    
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        width: 8%;
+        height: 3px;
+        border-radius: 3px;
+        background-color: #4a5ee0;
+        transform: translateX(-50%);
+      }
+      &.wrap-title {
+        height: auto;
+        white-space: pre-wrap;
+      }
+    }
+    h5 {
+      margin-top: 25px;
+      padding: 0 20px;
+      font-size: 14px;
+      line-height: 22px;
+    }
+  }
+}
+
+// 为什么使用币看智能聚合交易
+.aggregation-container {
+  h1 {
+    text-align: center;
+  }
+}
+.aggregation-list {
+  display: flex;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  &-layout {
+    margin: 80px 0 0;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 1200px;
+  }
+  &-item {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    width: 25%;
+
+    img {
+      height: 108px;
+    }
+
+    &-title {
+      margin: 34px 0 16px;
+      height: 25px;
+      font-size: 18px;
+      font-weight: 500;
+      text-align: center;
+      color: rgba(45, 58, 108, 1);
+      line-height: 25px;
+    }
+    &-content {
+      width: 220px;
+      height: 48px;
+      font-size: 14px;
+      text-align: center;
+      color: rgba(87, 95, 151, 1);
+      line-height: 24px;
+    }
+  }
+}
+@media screen and (max-width: $bigScreen) {
+  .aggregation-list {
+    &-layout {
+      margin-top: 0;
+      min-width: auto;
+      flex-wrap: wrap;
+    }
+    &-item {
+      margin-top: 80px;
+      width: 50%;
+      min-width: 50%;
+    }
+  }
+}
+@media screen and (max-width: $smScreen) {
+  .aggregation-list {
+    &-layout {
+      margin-top: 20px;
+    }
+    &-item {
+      margin-top: 40px;
+      width: 100%;
+      padding: 0 0 0 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: row;
+      img {
+        margin-right: 40px;
+        height: 80px;
+        // width: 80px;
+      }
+
+      &-detail {
+        padding-right: 15px;
+        & > p {
+          margin: 0;
+          line-height: 20px;
+          text-align: left;
+          font-weight: 400;
+          font-size: 15px;
+        }
+        & > article {
+          text-align: left;
+          font-size: 12px;
+          line-height: 18px;
+        }
+      }
+      &-content {
+        width: 100%;
+      }
+    }
+  }
+}
+
+// 技术安全稳定
+.technology-container {
+  background: linear-gradient(180deg, rgba(240, 242, 253, 1) 0%, rgba(241, 243, 254, 0.95) 100%);
+
+  .technology-list {
+    margin: 80px auto 0;
+    max-width: 1280px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    &-item {
+      &-one,
+      &-two,
+      &-three,
+      &-four {
+        margin-bottom: 50px;
+        padding: 0 100px 0;
+        align-items: center;
+        flex-shrink: 0;
+        width: 50%;
+      }
+
+      &-one,
+      &-three {
+        justify-content: flex-end;
+      }
+
+      &-two,
+      &-four {
+        justify-content: flex-start;
+      }
+
+      &-one {
+        img {
+          width: 36%;
+        }
+      }
+      &-two {
+        img {
+          width: 54%;
+        }
+      }
+      &-three {
+        img {
+          width: 50%;
+        }
+      }
+      &-four {
+        img {
+          width: 48%;
+        }
+      }
+
+      &-img {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100px;
+        height: 100px;
+        flex-shrink: 0;
+      }
+      &-circle {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: rgba(75, 95, 225, 0.06);
+        box-shadow: 0px 7px 14px 0px rgba(33, 37, 41, 0.1), 0px 2px 4px 0px rgba(33, 37, 41, 0.1);
+        border: 1px solid rgba(70, 93, 233, 0.5);
+        opacity: 1;
+        transition: all 0.5s cubic-bezier(0.06, 0.72, 0.69, 1);
+
+        &:hover {
+          cursor: pointer;
+          transform: scale3d(1.25, 1.25, 1.25);
+          opacity: 0;
+        }
+      }
+      &-blue {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        background: #4b5fe1;
+      }
+      &-txt {
+        padding: 0 40px;
+        height: 25px;
+        font-size: 18px;
+        font-weight: 500;
+        color: rgba(45, 58, 108, 1);
+        line-height: 25px;
+        white-space: nowrap;
+      }
+    }
+  }
+}
+@media screen and (max-width: $bigScreen) {
+  .technology-container {
+    .technology-list {
+      width: 70%;
+      &-item {
+        &-one,
+        &-two,
+        &-three,
+        &-four {
+          justify-content: center;
+          padding: 0;
+          width: 60%;
+        }
+        &-one,
+        &-three {
+          justify-content: flex-end;
+        }
+        &-two,
+        &-four {
+          justify-content: flex-start;
+        }
+        &-four {
+          margin: 0;
+        }
+      }
+    }
+  }
+}
+@media screen and (max-width: $smScreen) {
+  .technology-container {
+    .technology-list {
+      width: 90%;
+      margin-top: 40px;
+
+      &-item {
+        &-one,
+        &-two,
+        &-three,
+        &-four {
+          margin-bottom: 20px;
+          width: 50%;
+          // flex-direction: column;
+        }
+        &-one,
+        &-three {
+          flex-direction: column-reverse;
+          justify-content: flex-start;
+        }
+        &-two,
+        &-four {
+          flex-direction: column;
+          justify-content: flex-start;
+        }
+        &-txt {
+          margin-top: 15px;
+          padding: 0 15px;
+          height: 36px;
+          text-align: center;
+          font-size: 12px;
+          white-space: pre-wrap;
+          line-height: 14px;
+        }
+        &-img {
+          width: 60px;
+          height: 60px;
+        }
+        &-blue {
+          width: 80%;
+          height: 80%;
+        }
+      }
+    }
+  }
+}
+
+// 投资背景雄厚
+.background-container {
+  .background-list {
+    margin: 80px auto 0;
+    display: flex;
+    max-width: 1280px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+
+    &-item {
+      img {
+        // height: 30px;
+        width: 200px;
+      }
+      &:last-child {
+        img {
+          width: 160px;
+        }
+      }
+    }
+  }
+}
+@media screen and (max-width: $bigScreen) {
+  .background-container {
+    .background-list {
+      margin-top: 40px;
+
+      &-item {
+        padding: 0 0 40px;
+        width: 100%;
+        text-align: center;
+        &:last-child {
+          padding: 0;
+        }
+      }
+    }
+  }
+}
+@media screen and (max-width: $smScreen) {
+  .background-container {
+    .background-list {
+      margin-top: 40px;
+      width: 100%;
+      padding: 0 20px;
+      justify-content: space-between;
+      align-items: center;
+
+      &-item {
+        width: 26%;
+        padding-bottom: 0;
+
+        img {
+          width: 100%;
+        }
+
+        &:last-child {
+          img {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}
+
+// download app
+.bk-download {
+  &-app {
+    position: relative;
+    width: 100%;
+    height: 486px;
+    background: #111b5c;
+  }
+  &-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1;
+    background: url(../assets/imgs/app-download-bg.png?v=123) center center no-repeat;
+    background-size: cover;
+    justify-content: space-around;
+    white-space: nowrap;
+  }
+  &-content {
+    margin: 0 auto;
+    padding: 0 100px;
+    max-width: 1200px;
+    justify-content: space-between;
+  }
+
+  &-ctx {
+    margin: 177px 49px 0 0;
+
+    h2 {
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      height: 40px;
+      font-size: 28px;
+      font-weight: 500;
+      color: rgba(204, 210, 247, 1);
+      line-height: 40px;
+
+      & > img {
+        margin-right: 14px;
+        display: inline-block;
+        width: 28px;
+        height: 28px;
+      }
+    }
+    & > div {
+      height: 25px;
+      font-size: 18px;
+      font-weight: 300;
+      color: rgba(204, 210, 247, 1);
+      line-height: 25px;
+    }
+  }
+  &-phone {
+    margin-top: 75px;
+    width: 240px;
+    height: 411px;
+    overflow: hidden;
+    img {
+      width: 100%;
+    }
+  }
+
+  &-right {
+    padding-top: 105px;
+
+    & > h3 {
+      height: 48px;
+      font-size: 34px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 1);
+      line-height: 48px;
+    }
+    & > p {
+      height: 33px;
+      font-size: 24px;
+      color: rgba(182, 189, 230, 1);
+      line-height: 33px;
+    }
+    &-qrcode {
+      padding-top: 47px;
+
+      img {
+        margin-right: 24px;
+        width: 133px;
+        height: 133px;
+        border-radius: 4px;
+        border: 4px solid #4a5ee0;
+      }
+    }
+    &-btn {
+      margin: 12px 0 0;
+      & > a {
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 180px;
+        height: 40px;
+        line-height: 40px;
+        border-radius: 20px;
+        text-align: center;
+        font-size: 16px;
+        color: #fff;
+        background-color: rgba(74, 94, 224, 0.5);
+
+        &:hover {
+          background-color: #4a5ee0;
+        }
+        i {
+          margin-right: 5px;
+          font-size: 24px;
+        }
+      }
+    }
+  }
+}
+
+[lang]:lang(en) {
+  .bk-download {
+    &-content {
+      max-width: 1800px;
+      // width: 80%;
+    }
+  }
+}
+@media screen and (max-width: 1530px) {
+  .bk-download {
+    &-content {
+      padding: 0;
+    }
+    &-left {
+      padding: 0 40px 0 20px;
+    }
+    &-right {
+      padding: 105px 40px 0 20px;
+      &>p {
+        white-space: pre-wrap;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: $bigScreen) {
+  .bk-download {
+    &-content {
+      width: 100%;
+      padding: 0 20px;
+    }
+    &-ctx {
+      h2 {
+        font-size: 24px;
+      }
+      div {
+        font-size: 16px;
+      }
+    }
+    &-right {
+      h3 {
+        font-size: 24px;
+      }
+      p {
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: $mdScreen) {
+  .bk-download-app {
+    display: none;
+  }
+}
+
+// 注册
+.bk-home {
+  &-register {
+    h2 {
+      color: #3f456e;
+    }
+  }
+  &-regform {
+    margin-top: 62px;
+    justify-content: center;
+    align-items: center;
+    height: 40px;
+
+    & > input,
+    & > a {
+      margin: 0 5px;
+      height: 40px;
+      border-radius: 20px;
+    }
+    & > input {
+      padding: 0 20px;
+      width: 380px;
+      font-size: 14px;
+      color: #676fa4;
+      background: #f4f5fc;
+      border: 1px solid #ebedf4;
+      box-shadow: none;
+      outline: none;
+
+      &:hover,
+      &:focus {
+        border: 1px solid #4b5fe1;
+      }
+      &::placeholder {
+        color: #676fa4;
+      }
+    }
+    a {
+      line-height: 40px;
+      width: 110px;
+      font-size: 16px;
+      text-align: center;
+      color: #fff;
+      background-color: #4b5fe1;
+      outline: none;
+
+      &:hover {
+        cursor: pointer;
+        background-color: #6879ed;
+      }
+    }
+  }
+  &-login {
+    width: 100%;
+    justify-content: center;
+    align-content: center;
+
+    a {
+      height: 40px;
+      width: auto;
+      white-space: nowrap;
+      padding: 0 62px;
+      border-radius: 30px;
+    }
+  }
+}
+@media screen and (max-width: $mdScreen) {
+  .bk-home {
+    &-register {
+      padding: 20px 0 45px;
+    }
+    &-regform {
+      margin-top: 40px;
+      & > input {
+        width: 60%;
+      }
+    }
+  }
+}
+@media screen and (max-width: $mdScreen) {
+  .bk-home {
+    &-register {
+      border-top: 2px solid #f6f7fb;
+    }
+  }
+}
+
+// footer
+.bktrade-home-footer {
+  overflow: visible;
+  background-color: #12141e;
+  padding: 5% 8.3% 0 8.3%;
+  a:hover {
+    color: #ccd2f7;
+  }
+  .left {
+    padding-right: 30px;
+  }
+  .bktrade-home-footer-friendLink {
+    display: flex;
+    padding: 0 30px;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #9da4cd;
+
+    .friendLink-list {
+      width: 140px;
+      .friendLink-title {
+        margin-bottom: 14px;
+        color: #5c6393;
+      }
+      li {
+        margin-bottom: 10px;
+      }
+    }
+  }
+
+  .bktrade-home-footer-link {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .left p {
+    font-size: 14px;
+    color: #676fa4;
+    font-weight: bold;
+  }
+  .left ul {
+    list-style: none;
+    margin-top: 10px;
+  }
+  .medium-list {
+    margin-top: 18px;
+    ul li {
+      display: inline-flex;
+      justify-content: space-between;
+      border-radius: 100%;
+      color: #5c6393;
+      margin-right: 10px;
+      width: 20px;
+      cursor: pointer;
+
+      a {
+        font-size: 22px;
+      }
+      &:last-child {
+        margin: 0;
+      }
+    }
+  }
+  .left ul li:hover {
+    color: #9da4cd;
+  }
+  .bktrade-home-footer-logo {
+    height: 26px;
+    margin-bottom: 30px;
+  }
+  .bktrade-home-footer-trademark {
+    margin-top: 90px;
+  }
+  .right table {
+    width: 100%;
+    font-size: 14px;
+  }
+  .right table thead th {
+    width: 25%;
+    min-width: 60px;
+    color: #5c6393;
+    text-align: left;
+    padding: 7px 0;
+  }
+  .right table tbody td {
+    text-align: left;
+    padding: 6px 0;
+  }
+
+  a {
+    text-decoration: none;
+    color: #9da4cd;
+  }
+
+  .right-title {
+    color: #5c6393;
+  }
+  .right-text {
+    color: #9da4cd;
+    margin-top: 10px;
+  }
+}
+.bktrade-home-footer-bottom {
+  margin: 4% 0 0;
+  display: flex;
+  padding: 22px 30px;
+  justify-content: space-between;
+  align-items: center;
+  color: #676fa4;
+  font-size: 12px;
+  border-top: 1px solid #0f0f0f;
+
+  .bktrade-home-footer-language {
+    cursor: pointer;
+    position: relative;
+    span {
+      vertical-align: middle;
+      color: #5c6393;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .langListOuter {
+      display: none;
+      position: absolute;
+      top: -103px;
+      padding-bottom: 10px;
+      left: -10px;
+
+      .langList {
+        background-color: #24283b;
+        color: #676fa4;
+        border: 1px solid #0f0f0f;
+        border-radius: 5px;
+        padding: 8px 20px;
+      }
+      li {
+        margin: 10px 0;
+        line-height: 24px;
+        white-space: nowrap;
+        font-size: 14px;
+      }
+    }
+  }
+  .bktrade-home-footer-language:hover {
+    .langListOuter {
+      display: block;
+    }
+  }
+  i {
+    vertical-align: middle;
+  }
+  .bktrade-home-footer-language:hover {
+    span,
+    i {
+      color: #ccd2f7;
+    }
+  }
+
+  .bktrade-home-footer-download {
+    display: none;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    padding: 0 15px;
+    width: 100%;
+    min-height: 50px;
+
+    justify-content: space-between;
+    align-items: center;
+    background-color: #12141e;
+
+    @supports (height: calc(50px + constant(safe-area-inset-bottom))) {
+      height: calc(50px + constant(safe-area-inset-bottom));
+    }
+  
+    @supports (height: calc(50px + env(safe-area-inset-bottom))) {
+      height: calc(50px + env(safe-area-inset-bottom));
+    }
+
+    img {
+      display: inline-block;
+      height: 24px;
+    }
+    a {
+      display: inline-block;
+      padding: 5px 20px;
+      font-size: 15px;
+      border: 1px solid #ccd2f7;
+      border-radius: 30px;
+      color: #ccd2f7;
+    }
+  }
+  &-logo {
+    height: 18px;
+    img {
+      height: 18px;
+    }
+  }
+}
+
+@media screen and (max-width: $mdScreen) {
+  .bktrade-home-footer {
+    padding-bottom: 60px;
+
+    .bktrade-home-footer-bottom {
+      justify-content: center;
+    }
+    .bktrade-home-footer-language {
+      display: none;
+    }
+    .bktrade-home-footer-bottom .bktrade-home-footer-download {
+      display: flex;
+    }
+  }
+}
+
+@media screen and (max-width: $smScreen) {
+  .bktrade-home-footer {
+    padding-bottom: 60px;
+    margin-bottom: 50px;
+    
+    &-bottom {
+      border-bottom: 1px solid #000;
+      // height: 35px;
+
+      // @supports (height: calc(50px + constant(safe-area-inset-bottom))) {
+      //   height: calc(50px + constant(safe-area-inset-bottom));
+      // }
+    
+      // @supports (height: calc(50px + env(safe-area-inset-bottom))) {
+      //   height: calc(50px + env(safe-area-inset-bottom));
+      // }
+    }
+
+    .bktrade-home-footer-link {
+      flex-direction: column;
+    }
+    .bktrade-home-footer-friendLink {
+      // margin-top: 20px;
+      margin: 20px 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+
+      .friendLink-list {
+        margin-top: 20px;
+        width: 50%;
+        // min-width: 33.3%;
+        text-align: left;
+    
+        &:last-child {
+          width: 100%;
+          text-align: left;
+          & > ul {
+            display: flex;
+            justify-content: flex-start;
+
+            li {
+              text-align: left;
+              white-space: nowrap;
+            }
+          }
+        }
+        .medium-list {
+          margin: 0;
+          ul {
+            display: flex;
+            justify-content: flex-start;
+            
+          }
+        }
+      }
+    }
+    .left {
+      padding: 0;
+      text-align: center;
+    }
+    &-bottom {
+      padding: 10px 0;
+      &-logo {
+        display: none;
+      }
+    }
+    .bktrade-home-footer-download {
+
+
+      .app-main-title {
+        h2 {
+          margin: 0;
+          font-size: 15px;
+          color: $T2;
+          font-weight: 400;
+        }
+        div {
+          color: $T4;
+        }
+      }
+      img {
+        margin-right: 8px;
+        height: 32px;
+      }
+    }
+  }
+}

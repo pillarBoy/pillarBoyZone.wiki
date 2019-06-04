@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh">
+
+<head>
+  <meta charset="utf-8">
+  <title>币看智能聚合 交易全球数字资产 - Bitkan Pro</title>
+  <!-- <base href="/zh/"> -->
+  <meta name="applicable-device" content="pc">
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta data-n-head="true" name="viewport"
+    content="width=device-width, viewport-fit=cover, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+
+  <link rel="dns-prefetch preconnect" href="//fonts.googleapis.com">
+  <link rel="dns-prefetch preconnect" href="//static.bitkan.com">
+  <link rel="dns-prefetch preconnect" href="//wapi.bitkan.pro">
+  <link rel="dns-prefetch preconnect" href="//www.sobot.com">
+  <link rel="dns-prefetch preconnect" href="//www.googletagmanager.com">
+  <link rel="dns-prefetch preconnect" href="//hm.baidu.com">
+  <link rel="dns-prefetch preconnect" href="//sentry.io">
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/icons/favicon-16x16.png">
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#4a5ee0">
+  <meta name="apple-mobile-web-app-title" content="Bitkan Pro">
+  <meta name="application-name" content="Bitkan Pro">
+  <meta name="msapplication-TileColor" content="#4a5ee0">
+  <meta name="theme-color" content="#ffffff">
+  <link type="text/css" href="./assets/font/iconfont.css" rel="stylesheet" />
+  <link type="text/css" href="./assets/font/iconfont.css" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/index.css" />
+
+
+  <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet" type="text/css">
+
+  <link rel="stylesheet" href="https://static.bitkan.com/static/lib/outdatedbrowser/1.1.5/outdatedbrowser.min.css">
+
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l !== 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-MLZVZBN');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Baidu Stats -->
+  <script>var _hmt = _hmt || []; (function () {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?300e6e6f03f8c4a73294ae1247d2bc59"; var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();</script>
+  <!-- End Baidu Stats -->
+</head>
+
+<body class="body-name">
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MLZVZBN" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe>
+  </noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <nav>
+    <div class="pc-nav">
+      <!-- nav left -->
+      <ul class="pc-nav-left">
+        <li><a href="/zh/"><img src="./assets/img/logo.png" alt=""></a></li>
+        <li><a href="markets" class="tradeLink">市场行情</a></li>
+        <li><a href="trade" class="tradeLink">币币交易</a></li>
+        <li><a href="https://bitkan.zendesk.com/hc/sections/360004580231" target="_blank">投资学习</a></li>
+      </ul>
+      <!-- nav right -->
+      <ul class="pc-nav-right" id="pcNavRight">
+        <li class="downLoad">
+          <a href="https://bitkan.com/zh/app">下载</a>
+          <span class="vertical-line"></span>
+          <div class="erweiOuter">
+            <div class="erweiInner">
+              <img class="qr-img" src="./assets/imgs/erwei.png">
+              <p>扫码下载APP</p>
+            </div>
+          </div>
+        </li>
+        <li><a href="https://bitkan.zendesk.com/hc/categories/360001755031" class="tradeLink">帮助</a><span
+            class="vertical-line"></span></li>
+        <li class="login"><a href="account/login" class="tradeLink">登录</a><span class="vertical-line"></span></li>
+        <li class="register"><a href="account/signup" class="tradeLink">注册</a><span class="vertical-line"></span></li>
+        <li class="accountSelect">
+          <div>账户</div>
+          <div class="accountListOuter">
+            <div class="accountList">
+              <div class="accountUserInfo">
+                <ul id="userInfoList">
+                  <li>--</li>
+                  <li>--</li>
+                </ul>
+              </div>
+              <ul class="accountUserOperate">
+                <li>
+                  <a href="user/setting" class="tradeLink">个人中心</a>
+                </li>
+                <li>
+                  <a href="user/kyc" class="tradeLink">身份认证</a>
+                </li>
+                <li onclick="logout()">
+                  退出登录
+                </li>
+              </ul>
+            </div>
+          </div>
+          <span class="vertical-line"></span>
+        </li>
+        <li class="langSelect">
+          <div>简体中文&nbsp;<i class="iconfont iconxiajiantou"></i></div>
+          <div class="langListOuter">
+            <div class="langList">
+              <ul>
+                <li><a href="/zh/">简体中文</a></li>
+                <li><a href="/en/">English</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- mobile nav -->
+    <div class="mobile-nav">
+      <div class="mobile-nav-top">
+
+        <a href="/zh/" class="tradeLink"><img src="./assets/imgs/bitkanLogo.png" alt=""></a>
+        <!--面包屑-->
+        <div class="mobile-nav-active-btn" onclick="mobNav(event)"><i class="iconfont iconet-more" id="moreBtn"></i>
+        </div>
+      </div>
+      <div class="mobile-nav-contain" id="mobNavWin">
+        <ul class="flex-col mobile-nav-list">
+          <li><a href="markets" class="tradeLink">市场行情</a></li>
+          <li><a href="trade" class="tradeLink">币币交易</a></li>
+          <li><a href="https://bitkan.zendesk.com/hc/sections/360004580231" target="_blank">投资学习</a></li>
+          <li class="accountSelect">
+            <div class="selectName" onclick="accountToggle()">
+              <span>账户</span>
+              <i class="iconfont iconxiajiantou"></i>
+            </div>
+            <ul class="selectOption">
+              <li>
+                <a href="user/setting" class="tradeLink">个人中心</a>
+              </li>
+              <li>
+                <a href="user/kyc" class="tradeLink">身份认证</a>
+              </li>
+            </ul>
+          </li>
+          <li class="languageSelect">
+            <div class="selectName" onclick="langToggle()">
+              <span>语言</span>
+              <i class="iconfont iconxiajiantou"></i>
+            </div>
+            <ul class="selectOption">
+              <li><a href="/zh/">简体中文</a></li>
+              <li><a href="/en/">English</a></li>
+            </ul>
+          </li>
+          <li><a href="https://bitkan.zendesk.com/hc/categories/360001755031" target="_blank">帮助</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="top-part">
+    <!-- title -->
+    <article class="main-title">
+      <h1>币看智能聚合&nbsp;&nbsp;交易全球数字资产</h1>
+      <p class="isLoginNotice"><a href="account/signup" class="tradeLink">注册</a>&nbsp;&nbsp;|&nbsp;&nbsp;已有账户？<a
+          href="account/login" class="tradeLink">登录币看</a></p>
+      <p class="noLoginNotice">一键开启币币交易 &gt;</p>
+    </article>
+    <!-- banner -->
+    <section>
+      <div class="bk-banner-contain bk-banner-one" id="imgBanner">
+        <div class="bk-banner-limit-rect">
+          <ul class="flex-row bk-banner-visible-win">
+            <li><a href="https://www.baidu.com/"><img
+                  src="http://stage-image.szsing.com//tribe/bannerFsWtlhEjUpwfADstzHRF5QE-x5E1.jpg" alt="test"></a></li>
+            <li><a href="https://www.baidu.com/"><img
+                  src="http://stage-image.szsing.com//tribe/bannerFsWtlhEjUpwfADstzHRF5QE-x5E1.jpg" alt="test"></a></li>
+            <li><a href="https://www.baidu.com/"><img
+                  src="http://stage-image.szsing.com//tribe/bannerFsWtlhEjUpwfADstzHRF5QE-x5E1.jpg" alt="test"></a></li>
+            <li><a href="https://www.baidu.com/"><img
+                  src="http://stage-image.szsing.com//tribe/bannerFsWtlhEjUpwfADstzHRF5QE-x5E1.jpg" alt="test"></a></li>
+            <li><a href="https://www.baidu.com/"><img
+                  src="http://stage-image.szsing.com//tribe/bannerFsWtlhEjUpwfADstzHRF5QE-x5E1.jpg" alt="test"></a></li>
+            <li><a href="https://www.baidu.com/"><img
+                  src="http://stage-image.szsing.com//tribe/bannerFsWtlhEjUpwfADstzHRF5QE-x5E1.jpg" alt="test"></a></li>
+            <li><a href="https://www.baidu.com/"><img
+                  src="http://stage-image.szsing.com//tribe/bannerFsWtlhEjUpwfADstzHRF5QE-x5E1.jpg" alt="test"></a></li>
+            <li><a href="https://www.baidu.com/"><img
+                  src="http://stage-image.szsing.com//tribe/bannerFsWtlhEjUpwfADstzHRF5QE-x5E1.jpg" alt="test"></a></li>
+            <li><a href="https://www.baidu.com/"><img
+                  src="http://stage-image.szsing.com//tribe/bannerFsWtlhEjUpwfADstzHRF5QE-x5E1.jpg" alt="test"></a></li>
+            <li><a href="https://www.baidu.com/"><img
+                  src="http://stage-image.szsing.com//tribe/bannerFsWtlhEjUpwfADstzHRF5QE-x5E1.jpg" alt="test"></a></li>
+            <li><a href="https://www.baidu.com/"><img
+                  src="http://stage-image.szsing.com//tribe/bannerFsWtlhEjUpwfADstzHRF5QE-x5E1.jpg" alt="test"></a></li>
+          </ul>
+        </div>
+        <div class="bk-banner-pagination flex-col"></div>
+      </div>
+    </section>
+    <!-- notes -->
+    <div class="notice-container flex">
+      <span id="noticeText" style="display: none;">公告:&nbsp;&nbsp;</span>
+      <div class="bk-loop-swiper notice-text flex-row" id="notes">
+        <ul class="bk-loop-swiper-list"></ul>
+      </div>
+    </div>
+    <!-- market -->
+    <section>
+      <div class="market-win">
+        <ul class="flex-row market-list" id="marketList"></ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- 币看智能聚合交易,极速成交尽享优价 -->
+  <section>
+    <div class="aggregation-container bitkan-Introduction-contain">
+      <h2>极速成交&nbsp;尽享优价</h2>
+      <h5>业内独创智能聚合交易，聚合全球交易深度，一键下单即可实现最优价格最快成交</h5>
+      <div class="aggregation-list">
+        <div class="flex aggregation-list-layout">
+          <div class="aggregation-list-item">
+            <img src="./assets/imgs/aggregation_1.png" alt="全网交易价更优">
+            <div class="aggregation-list-item-detail">
+              <p class="aggregation-list-item-title">全网交易价更优</p>
+              <article class="aggregation-list-item-content">智能拆单到币安、火币全球站和OKEx，选择最优价成交</article>
+            </div>
+          </div>
+          <div class="aggregation-list-item">
+            <img src="./assets/imgs/aggregation_2.png" alt="安全稳定防掉线">
+            <div class="aggregation-list-item-detail">
+              <p class="aggregation-list-item-title">安全稳定防掉线</p>
+              <article class="aggregation-list-item-content">无需担心单一交易所出现安全技术问题，更多选择，交易更稳定</article>
+            </div>
+          </div>
+          <div class="aggregation-list-item">
+            <img src="./assets/imgs/aggregation_3.png" alt="快人一步先成交">
+            <div class="aggregation-list-item-detail">
+              <p class="aggregation-list-item-title">快人一步先成交</p>
+              <article class="aggregation-list-item-content">聚合全球50%交易深度，顺滑冰山委托，大额轻松快速成交</article>
+            </div>
+          </div>
+          <div class="aggregation-list-item">
+            <img src="./assets/imgs/aggregation_4.png" alt="搬砖套利赚差价">
+            <div class="aggregation-list-item-detail">
+              <p class="aggregation-list-item-title">搬砖套利赚差价</p>
+              <article class="aggregation-list-item-content">跨交易所低买高卖赚差价，普通投资者也能搬砖套利</article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--四年安全稳定运行-->
+  <section>
+    <div class="technology-container bitkan-Introduction-contain">
+      <h2>四年安全稳定运行</h2>
+      <h5>已为全球约170个国家超过500万用户提供数字资产投资服务</h5>
+      <div class="technology-list flex">
+        <div class="technology-list-item-one flex">
+          <p class="technology-list-item-txt">钱包多层安全防护</p>
+          <div class="technology-list-item-img">
+            <div class="technology-list-item-blue">
+              <img src="./assets/imgs/technology_1.png" alt="">
+            </div>
+            <div class="technology-list-item-circle"></div>
+          </div>
+        </div>
+        <div class="technology-list-item-two flex">
+          <div class="technology-list-item-img">
+            <div class="technology-list-item-blue">
+              <img src="./assets/imgs/technology_2.png" alt="">
+            </div>
+            <div class="technology-list-item-circle"></div>
+          </div>
+          <p class="technology-list-item-txt">私钥节点物理隔离</p>
+        </div>
+        <div class="technology-list-item-three flex">
+          <p class="technology-list-item-txt">冷热存储多重保障</p>
+          <div class="technology-list-item-img">
+            <div class="technology-list-item-blue">
+              <img src="./assets/imgs/technology_3.png" alt="">
+            </div>
+            <div class="technology-list-item-circle"></div>
+          </div>
+        </div>
+        <div class="technology-list-item-four flex">
+          <div class="technology-list-item-img">
+            <div class="technology-list-item-blue">
+              <img src="./assets/imgs/technology_4.png" alt="">
+            </div>
+            <div class="technology-list-item-circle"></div>
+          </div>
+          <p class="technology-list-item-txt">专业技术保驾护航</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 投资背景雄厚 -->
+  <section>
+    <div class="background-container bitkan-Introduction-contain">
+      <h2>投资背景雄厚</h2>
+      <h5>币看已获A轮融资1500万元，B轮融资1000万美元</h5>
+      <div class="background-list">
+        <div class="background-list-item">
+          <img src="./assets/imgs/bitmain-logo.png" alt="">
+        </div>
+        <div class="background-list-item">
+          <img src="./assets/imgs/IDG-CAPITAL.png" alt="">
+        </div>
+        <div class="background-list-item">
+          <img src="./assets/imgs/lan-qi.png" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- download app -->
+  <section>
+    <div class="bk-download-app">
+      <div class="bk-download-bg">
+        <div class="bk-download-content flex">
+          <div class="bk-download-left flex">
+            <div class="bk-download-ctx">
+              <h2><img src="./assets/imgs/trade-icon.png" alt="">币看交易</h2>
+              <div>聚合深度，智能交易</div>
+            </div>
+            <div class="bk-download-phone">
+              <img src="./assets/imgs/bk-app-v2.png" alt="">
+            </div>
+          </div>
+          <div class="bk-download-right flex-col">
+            <h3>极速成交&nbsp;尽享优价</h3>
+            <p>下载币看官方APP，开启交易之旅</p>
+            <div class="flex bk-download-right-qrcode">
+              <img src="./assets/imgs/erwei.png" alt="">
+              <div class="bk-download-right-btn">
+                <a href="" id="appleDownload" target="_blank"><i class="iconfont iconpingguo"></i>Iphone</a>
+                <a href="" id="androidDownload" target="_blank"><i class="iconfont iconanzhuo"></i>Android</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 一个币看账户，交易全球数字资产 -->
+  <section>
+    <div class="bitkan-Introduction-contain bk-home-register">
+      <h2>一个币看账户，交易全球数字资产</h2>
+      <div class="flex bk-home-regform" id="registerForm">
+        <input type="text" type="tel" placeholder="输入您的手机号或邮箱" oninput="inputPhone(event)" /><a
+          id="bkRegisterLink">注册</a>
+      </div>
+      <div class="flex bk-home-regform hide" id="loginBtn">
+        <div class="flex bk-home-login">
+          <a href="trade/">一键开启 币币交易</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer>
+    <div class="bktrade-home-footer">
+      <div class="bktrade-home-footer-link">
+        <div class="bktrade-home-footer-friendLink">
+          <div class="friendLink-list">
+            <p class="friendLink-title">产品</p>
+            <ul>
+              <li><a href=" https://bitkan.pro" target="_blank">币看 Pro</a></li>
+              <li><a href="https://bitkan.com" target="_blank">币看行情</a></li>
+              <li><a href="https://bitkan.com/ksite" target="_blank">币看K站</a></li>
+              <li><a href="https://bitkan.com/app" target="_blank">币看APP</a></li>
+            </ul>
+          </div>
+          <div class="friendLink-list">
+            <p class="friendLink-title">用户支持</p>
+            <ul>
+              <li><a href="https://bitkan.zendesk.com/hc/categories/360001755031" target="_blank">帮助中心</a></li>
+              <li><a href="https://bitkan.zendesk.com/hc/sections/360004568032" target="_blank">新手教学</a></li>
+              <li><a href="https://bitkan.zendesk.com/hc/sections/360004580231" target="_blank">投资学习</a></li>
+            </ul>
+          </div>
+          <div class="friendLink-list">
+            <p class="friendLink-title">条款说明</p>
+            <ul>
+              <li><a class="tradeLink" href="help/protocol" target="_blank">用户协议</a></li>
+              <li><a class="tradeLink" href="help/privacy" target="_blank">隐私政策</a></li>
+              <li><a class="tradeLink" href="help/fee" target="_blank">费率说明</a></li>
+            </ul>
+          </div>
+          <div class="friendLink-list">
+            <p class="friendLink-title">合作通道</p>
+            <ul>
+              <li><a href="#" target="_blank">交易所深度合作申请</a></li>
+              <li><a href="#" target="_blank">项目方上币申请</a></li>
+            </ul>
+          </div>
+          <div class="friendLink-list">
+            <p class="friendLink-title">联系我们</p>
+            <ul>
+              <li><a href="mailto:'business@bitkan.com'">business@bitkan.com</a></li>
+            </ul>
+            <div class="medium-list">
+              <ul class="flex">
+                <li><a class="iconfont iconTwitter" target="_blank"
+                    href="https://twitter.com/bitkanofficial?lang=en"></a></li>
+                <li><a class="iconfont iconxinlang" href="https://weibo.com/btcwatch" target="_blank"></a></li>
+                <li><a class="iconfont iconfacebook" target="_blank"
+                    href="https://www.facebook.com/bitkanofficial/"></a></li>
+                <li><a class="iconfont icontelegram" href="https://t.me/bitkanofficial" target="_blank"></a></li>
+                <li><a class="bktrade-icon-K-siteCommunity" href="https://bitkan.com/zh/user/6367504"
+                    target="_blank"></a></li>
+              </ul>
+              <ul class="flex">
+                <li><a class="iconfont iconin" href="https://www.linkedin.com/company/bitkanofficial/"
+                    target="_blank"></a></li>
+                <li><a class="iconfont iconYouTube" href="https://www.youtube.com/channel/UCabcfi4K4OQVZypDjucibVw"
+                    target="_blank"></a></li>
+                <li><a class="iconfont iconinstagram" target="_blank" href="https://instagram.com/bitkanofficial"></a>
+                </li>
+                <li><a class="iconfont iconmedium" href="https://medium.com/@bitkanofficial" target="_blank"></a></li>
+                <li><a class="bktrade-icon-Bitcointalk"
+                    href="https://bitcointalk.org/index.php?action=profile;u=632260"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bktrade-home-footer-bottom">
+        <div class="bktrade-home-footer-bottom-logo">
+          <img src="./assets/imgs/gray-logo.png" alt="bitkan trade">
+        </div>
+
+        <p>&#169 2019 Bitkan Pro. All rights reserved</p>
+        <div class="bktrade-home-footer-language">
+          <span>简体中文 &nbsp;<i class="iconfont iconxiajiantou"></i></span>
+          <div class="langListOuter">
+            <div class="langList">
+              <ul>
+                <li><a href="/zh/">简体中文</a></li>
+                <li><a href="/en/">English</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="bktrade-home-footer-download">
+          <img src="./assets/imgs/bitkanLogo.png">
+          <a href="https://bitkan.com/app">下载</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============= Outdated Browser ============= -->
+  <div id="outdated"></div>
+  <!-- ============= Outdated Browser ============= -->
+  <script src="https://static.bitkan.com/static/lib/outdatedbrowser/1.1.5/outdatedbrowser.min.js"></script>
+  <script>
+    // Plain Javascript
+    //event listener: DOM ready
+    function addLoadEvent(func) {
+      var oldonload = window.onload;
+      if (typeof window.onload !== 'function') {
+        window.onload = func;
+      } else {
+        window.onload = function () {
+          if (oldonload) {
+            oldonload();
+          }
+          func();
+        }
+      }
+    }
+    //call plugin function after DOM ready
+    addLoadEvent(function () {
+      outdatedBrowser({
+        bgColor: '#f25648',
+        color: '#ffffff',
+        lowerThan: 'borderImage',
+        languagePath: 'https://static.bitkan.com/static/lib/outdatedbrowser/1.1.5/lang/en.html'
+      })
+    });
+  </script>
+
+  <!-- <script src="./assets/m_price.js"></script>
+  <script src="./assets/m_symbols.js"></script>
+  <script src="./assets/rate.js"></script> -->
+  <script src="./assets/utils.js"></script>
+  <script src="./assets/user.js"></script>
+  <script src="./assets/market.js"></script>
+  <script src="./assets/index.js"></script>
+
+  <!-- ============= TradingView ============= -->
+  <script async
+    src="https://static.bitkan.com/static/lib/tradingview/1.14/charting_library/charting_library.min.js"></script>
+
+</body>
+
+</html>

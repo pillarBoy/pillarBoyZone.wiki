@@ -1,0 +1,64 @@
+$xsSize: 0.8rem;
+$linkSize: 12px;
+$smallSize: 13px;
+$textSize: 14px;
+$lgTextSize: 15px;
+$titleSize: 16px;
+$mdTitleSize: 1.6rem;
+$lgTitleSize: 22px;
+$h6Size: 18px;
+$h5Size: 24px;
+$h4Size: 30px;
+$h3Size: 36px;
+$h2Size: 40px;
+$h1Size: 44px;
+$bigSize: 55px;
+
+@mixin font-dpr($font-size) {
+  font-size: $font-size;
+}
+@mixin xsSize () {
+  @include font-dpr($xsSize);
+}
+@mixin linkSize () {
+  @include font-dpr($linkSize);
+}
+@mixin smallSize () {
+  @include font-dpr($smallSize);
+}
+@mixin textSize () {
+  @include font-dpr($textSize);
+}
+@mixin lgTextSize () {
+  @include font-dpr($lgTextSize);
+}
+@mixin titleSize () {
+  @include font-dpr($titleSize);
+}
+@mixin mdTitleSize () {
+  @include font-dpr($mdTitleSize);
+}
+@mixin lgTitleSize () {
+  @include font-dpr($lgTitleSize);
+}
+@mixin h6Size () {
+  @include font-dpr($h6Size);
+}
+@mixin h5Size () {
+  @include font-dpr($h5Size);
+}
+@mixin h4Size () {
+  @include font-dpr($h4Size);
+}
+@mixin h3Size () {
+  @include font-dpr($h3Size);
+}
+@mixin h2Size () {
+  @include font-dpr($h2Size);
+}
+@mixin h1Size () {
+  @include font-dpr($h1Size);
+}
+@mixin bigSize () {
+  @include font-dpr($bigSize);
+}
