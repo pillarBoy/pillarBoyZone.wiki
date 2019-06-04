@@ -10,4 +10,4 @@
 [浏览器渲染机制](./浏览器渲染机制.md)
 
 ### webpack学习记录
-[记一次i18nWebackPlugin开发记录](记一次i18nWebackPlugin开发记录.md)
+[记一次i18nWebackPlugin开发记录](./记一次i18nWebackPlugin开发记录.md)
