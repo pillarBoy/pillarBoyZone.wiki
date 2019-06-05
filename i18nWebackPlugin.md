@@ -1,3 +1,6 @@
+<div style="max-width:900px; margin:0 auto;">
+
+
 ##### 最终期望：
   - 1.执行 `yarn i18n` 生成 `${lang}.json` 文件到 `i18n/lang` 文件夹
   - 2.翻译完毕后，配置 config (多国语言)文件，执行`yarn build:i18n`生成多个 ${lang}.html文件在dist文件夹内。
@@ -30,8 +33,18 @@ webpack plugin 笔记
         )
       }
       module.export = myPlugin
+
+      // webpack.config.js
+      module.export = {
+        entry: './src/index.js',
+        output: './dist/bundle.js',
+        plugins: [
+          new myPlugin()
+        ]
+      }
     ```
-    这就创建了一个plugin,是不是很简单呢。  
+    这就创建了一个plugin,是不是很简单呢。看完这个，那些对webpack有些了解的，肯定是嗤之以鼻。但是从未开发过的同学，可能是想，然后呢？
+
 
   - 2.compiler这个对象，这个只能去看[webpack中文文档](https://www.webpackjs.com/api/compiler-hooks/)了，有时间再写写
   - 3.compilation这个对象，也只能先看看[webpack中文文档](https://www.webpackjs.com/api/compilation-hooks/)了，有时间再写写
@@ -65,5 +78,11 @@ webpack plugin 笔记
 
   - 3.nodejs `fs`文件处理模块非常好用，但是还有一个更强大的`fs-extra`可以结合一起使用。
 
+  - 4.[jsdom](https://github.com/jsdom/jsdom)这个东西，让我感到惊喜。为什么这么说？原本，我想怎么处理我开发环境下给需要翻译的元素添加了`i18n="key"`这个东西怎么获取，因为那些需要翻译的内容，可能是元素的`innerHTML`、`content`, `alt`  、`placeholder`、`value`等的属性值。如果通过nodejs**fs**模块获取文件，转成字符串处理，也是可以，但是真的太麻烦了，而且实现起来还比较复杂，时间成本太高。由于最近在用angular7了解到angular在服务端也是可以使用window对象的(不知道是不是真的，有时间我也研究一下)，然后我就搜索了一下**nodejs dom**。
+  <img style="display:inline-block;" src=imgs/jsdom.png width=200 />
+  **Surprise**!!!有没有?真是能力限制了我的想象力，没有做不到，只有找不到。然后我就把`i18n`当元素属性处理了，节约了好多时间。
+  我大概看了一下[jsdom的文档](https://github.com/jsdom/jsdom) 它的说法就是，完全可以按照浏览器的dom操作使用。感兴趣的同学可以去看看，我觉得真的挺有意思的。
 
 [代码](./webpack-i18n)还没整理，有时间我会再整理到更清晰一些。
+
+</div>
