@@ -52,7 +52,7 @@ createLangJson.prototype.apply = function(compiler) {
     })
 
     var newHtml = JSON.stringify(langJson);
-    compilation.assets[`./lang/${lang}.json`] = {
+    compilation.assets[`../i18n/lang/${lang}.json`] = {
       source: function() {
         return newHtml
       },

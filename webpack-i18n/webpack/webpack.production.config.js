@@ -3,13 +3,14 @@ var htmlWebpackPlugin = require('html-webpack-plugin')
 var MiniCssExtractPlugin = require("mini-css-extract-plugin")
 var ManifestPlugin = require('webpack-manifest-plugin')
 var CleanWebpackPlugin = require('clean-webpack-plugin')
+var UglifyJsPlugin = require('uglifyjs-webpack-plugin')
+
 var createLangJson = require('../compiler/mycompiler')
 var I18nWebpackPlugin = require('../compiler/I18nWebpackPlugin')
 
-
 const lang = process.env.NODE_LANG || 'zh';
 
-module.exports = {
+var webpackModule = {
   mode: 'production',
   module: {
     rules: [
@@ -28,14 +29,27 @@ module.exports = {
       }
     ]
   },
+  optimization: {
+    // minimize: true,
+    minimizer: [new UglifyJsPlugin({
+      test: /\.(js|ts)$/,
+      exclude: /\/node_modules/,
+      parallel: true,
+      uglifyOptions: {
+        compress: {
+          drop_debugger: true,
+          drop_console: true
+        }
+      }
+    })],
+  },
   plugins: [
     new CleanWebpackPlugin(),
     new ManifestPlugin(),
     new htmlWebpackPlugin({
       template: path.resolve(__dirname, '../index.ejs'), // 使用 ejs 文件是为了解决跟 html-loader 冲突
       filename: 'index.html',
-      base: 'https://example.com/path/page.html',
-      baseLang: `/${process.env.NODE_LANG}/`,
+      baseLang: `/${lang}/`,
       minify: {
         collapseWhitespace: true,
         removeComments: true,
@@ -52,11 +66,21 @@ module.exports = {
       filename: "css/[name].[chunkhash].css",
       chunkFilename: "[id].css"
     }),
-    new createLangJson({
-      lang: process.env.NODE_LANG
-    })
-    // new I18nWebpackPlugin({
-    //   langFiles: ['en', 'zh']
-    // })
   ],
 }
+
+if (process.env.i18n === 'create') {
+  webpackModule.plugins.push(new createLangJson({
+    lang: lang
+  }))
+}
+
+if (process.env.i18n === 'build') {
+  webpackModule.plugins.push(
+    new I18nWebpackPlugin({
+      langFiles: ['en', 'zh']
+    })
+  )
+}
+
+module.exports = webpackModule;
