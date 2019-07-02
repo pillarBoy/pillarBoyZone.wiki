@@ -47,7 +47,7 @@ var webpackModule = {
     new CleanWebpackPlugin(),
     new ManifestPlugin(),
     new htmlWebpackPlugin({
-      template: path.resolve(__dirname, '../index.ejs'), // 使用 ejs 文件是为了解决跟 html-loader 冲突
+      template: path.resolve(__dirname, '../public/index.ejs'), // 使用 ejs 文件是为了解决跟 html-loader 冲突
       filename: 'index.html',
       baseLang: `/${lang}/`,
       minify: {

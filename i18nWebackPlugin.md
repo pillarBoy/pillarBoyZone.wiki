@@ -1,10 +1,9 @@
-<div style="max-width:900px; margin:0 auto;">
 
 
 ##### 最终期望：
   - 1.执行 `yarn i18n` 生成 `${lang}.json` 文件到 `i18n/lang` 文件夹
   - 2.翻译完毕后，配置 config (多国语言)文件，执行`yarn build:i18n`生成多个 ${lang}.html文件在dist文件夹内。
-
+  
 ##### 遇到问题：
 - [x] webpack执行生命周期不懂
 - [ ] 暂时不知道loader执行顺序
@@ -84,5 +83,3 @@ webpack plugin 笔记
   我大概看了一下[jsdom的文档](https://github.com/jsdom/jsdom) 它的说法就是，完全可以按照浏览器的dom操作使用。感兴趣的同学可以去看看，我觉得真的挺有意思的。
 
 [代码](./webpack-i18n)还没整理，有时间我会再整理到更清晰一些。
-
-</div>

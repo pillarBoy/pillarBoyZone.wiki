@@ -6,7 +6,7 @@ const webpackBase = {
   output: config.output || {
     path: path.resolve(__dirname, '../dist'),
     filename: './js/[name].[hash].js',
-    publicPath: ''
+    // publicPath: '/public/'
   },
   resolve: {
     alias: {

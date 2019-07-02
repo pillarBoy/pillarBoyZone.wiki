@@ -8,11 +8,15 @@ var lang = process.env.NODE_LANG || 'zh'
 
 module.exports = {
   mode: 'development',
+  output: {
+    publicPath: '/public/'
+  },
   devtool: "source-map",
   plugins: [
     new htmlWebpackPlugin({
-      template: path.resolve(__dirname, '../index.ejs'),// './index.ejs', // 使用 ejs 文件是为了解决跟 html-loader 冲突
-      filename: `${lang}.html`
+      // path: "public",
+      template: path.resolve(__dirname, '../public/index.ejs'),// './index.ejs', // 使用 ejs 文件是为了解决跟 html-loader 冲突
+      // filename: `${lang}.html`
     }),
     new webpack.NamedModulesPlugin(),
     new webpack.HotModuleReplacementPlugin(),
@@ -37,13 +41,15 @@ module.exports = {
   },
   devtool: 'inline-source-map',
   devServer: {
-    contentBase: './dist',
+    // contentBase: 'public',
+    // contentBase: path.resolve(__dirname, 'public'),
+    // publicPath: 'public',
     compress: false,
     overlay: {
       warnings: true,
       errors: true
     },
-    host: '127.0.0.1',
+    host: '0.0.0.0',
     port: 5000, // open: 'Google Chrome',
     proxy,
   }
