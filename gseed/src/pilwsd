@@ -1,0 +1,20 @@
+#!/usr/bin/env node
+
+const program = require('commander')
+
+program
+    .command('create <app-name>')
+    .description('create a new project')
+    .action((name, cmd) => {
+        console.lo('project name is ' + name)
+        console.log('your cmd is '+cmd)
+    })
+    // .action((name, cmd) => {
+    //     console.log('step two name' + name);
+    //     console.log('step two cmd ' + cmd);
+    // })
+    .version(require('../package.json').version)
+    .option('-p, --port [port]', 'input port')
+    .parse(process.argv)
+
+console.log(program.port)

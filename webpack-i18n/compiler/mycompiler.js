@@ -60,7 +60,6 @@ createLangJson.prototype.apply = function(compiler) {
         return newHtml.length;
       }
     }
-
     callback()
   })
 };

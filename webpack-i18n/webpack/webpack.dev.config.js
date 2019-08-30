@@ -14,7 +14,7 @@ module.exports = {
   devtool: "source-map",
   plugins: [
     new htmlWebpackPlugin({
-      // path: "public",
+      path: "public",
       template: path.resolve(__dirname, '../public/index.ejs'),// './index.ejs', // 使用 ejs 文件是为了解决跟 html-loader 冲突
       // filename: `${lang}.html`
     }),
@@ -41,16 +41,16 @@ module.exports = {
   },
   devtool: 'inline-source-map',
   devServer: {
-    // contentBase: 'public',
-    // contentBase: path.resolve(__dirname, 'public'),
-    // publicPath: 'public',
+    contentBase: 'public',
+    contentBase: path.resolve(__dirname, 'public'),
+    publicPath: 'public',
     compress: false,
     overlay: {
       warnings: true,
       errors: true
     },
     host: '0.0.0.0',
-    port: 5000, // open: 'Google Chrome',
+    port: 5001, // open: 'Google Chrome',
     proxy,
   }
 }
