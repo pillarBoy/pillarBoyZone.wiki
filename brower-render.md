@@ -1,5 +1,3 @@
-<script src="https://unpkg.com/mermaid@8.0.0/dist/mermaid.min.js"></script>
-
 ### 浏览器渲染机制复习笔记
 
 > 浏览器渲染流程图(简化版)
@@ -16,7 +14,7 @@
 
   classDef green fill:#0ac,stroke:#ccc,stroke-width:1px;
   class html,DT,css,CSTR,RT,RTP,DP green;
-```  
+```
 
   - 1.浏览器将HTML 解析成 DOM tree
   - 2.浏览器将CSS 解析成 style Rules
@@ -57,7 +55,7 @@
     ACM -.-> RT((render tree))
 
     RT -.-> PT((painting))
-    PT -.-> DY>dispay]
+    PT -.-> DY>display]
 
   classDef blue fill:#0ac,stroke:#ccc,stroke-width:1px;
   classDef green fill:#ac0,stroke:#ccc,stroke-width:1px;
